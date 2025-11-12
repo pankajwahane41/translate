@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematic Translation Suite - Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            margin: 0;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .demo-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .demo-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+        .demo-subtitle {
+            color: #cccccc;
+            font-size: 1.2rem;
+        }
+        .demo-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            border: 1px solid #333333;
+        }
+        .demo-section h2 {
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+        .demo-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #D4AF37, #B8941F);
+            color: #000;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-right: 1rem;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+        .demo-btn:hover {
+            transform: translateY(-2px);
+        }
+        .demo-btn.secondary {
+            background: transparent;
+            color: #D4AF37;
+            border: 2px solid #D4AF37;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #333333;
+        }
+        .feature-list li:before {
+            content: "✨ ";
+            color: #D4AF37;
+        }
+        .demo-footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333333;
+            color: #888888;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1 class="demo-title">Cinematic Translation Suite</h1>
+            <p class="demo-subtitle">Experience the power of AI translation with cinematic design</p>
+        </div>
+
+        <div class="demo-section">
+            <h2>🎬 Main Application</h2>
+            <p>Open the full cinematic experience with secure API key management and PDF translation capabilities.</p>
+            <a href="index.html" class="demo-btn">Launch Application</a>
+            <a href="README.md" class="demo-btn secondary">View Documentation</a>
+        </div>
+
+        <div class="demo-section">
+            <h2>🔑 Security Features</h2>
+            <p>Your API keys are protected with:</p>
+            <ul class="feature-list">
+                <li>Client-side XOR encryption</li>
+                <li>Browser-based storage (no server transmission)</li>
+                <li>Format validation for all major AI services</li>
+                <li>Secure memory cleanup after storage</li>
+                <li>Multi-service support (Gemini, OpenAI, Anthropic)</li>
+            </ul>
+        </div>
+
+        <div class="demo-section">
+            <h2>🎨 Design Features</h2>
+            <p>Immersive cinematic experience including:</p>
+            <ul class="feature-list">
+                <li>Dark noir theme with gold and blue accents</li>
+                <li>21:9 letterbox layout for cinematic feel</li>
+                <li>Hardware-accelerated animations and parallax</li>
+                <li>Responsive design for all devices</li>
+                <li>Drag & drop PDF upload interface</li>
+                <li>Real-time translation progress indicators</li>
+            </ul>
+        </div>
+
+        <div class="demo-section">
+            <h2>🚀 Quick Start</h2>
+            <ol style="padding-left: 1.5rem; color: #cccccc;">
+                <li>Click "Launch Application" above</li>
+                <li>Click "SECURE SETUP" to add your API key</li>
+                <li>Select your service (Gemini/OpenAI/Anthropic)</li>
+                <li>Enter and validate your API key</li>
+                <li>Upload a PDF and start translating!</li>
+            </ol>
+        </div>
+
+        <div class="demo-section">
+            <h2>📁 File Structure</h2>
+            <p>This deployment package includes:</p>
+            <ul class="feature-list">
+                <li>index.html - Complete single-page application</li>
+                <li>assets/styles.css - Comprehensive styling system</li>
+                <li>src/secure-storage.js - Encryption and storage engine</li>
+                <li>src/api-manager.js - API key management interface</li>
+                <li>src/main.js - Core application logic and animations</li>
+                <li>README.md & DEPLOYMENT.md - Complete documentation</li>
+            </ul>
+        </div>
+
+        <div class="demo-section">
+            <h2>🛡️ Privacy & Security</h2>
+            <p><strong>Your privacy is our priority:</strong></p>
+            <ul class="feature-list">
+                <li>All API keys are encrypted and stored locally</li>
+                <li>No data is ever transmitted to external servers</li>
+                <li>Complete client-side processing</li>
+                <li>Memory cleanup prevents data leaks</li>
+                <li>Works offline once loaded</li>
+            </ul>
+        </div>
+
+        <div class="demo-section">
+            <h2>🌐 Deployment Ready</h2>
+            <p>This application is ready for immediate deployment to:</p>
+            <ul class="feature-list">
+                <li>Static hosting (Netlify, Vercel, GitHub Pages)</li>
+                <li>Traditional web servers (Apache, Nginx, IIS)</li>
+                <li>Cloud storage (AWS S3, Google Cloud, Azure)</li>
+                <li>Any web server that can serve static files</li>
+            </ul>
+            <p>See DEPLOYMENT.md for detailed instructions.</p>
+        </div>
+
+        <div class="demo-footer">
+            <p>Professional Translation Application | Ready for Production Deployment</p>
+            <p>For support and documentation, refer to README.md and DEPLOYMENT.md</p>
+        </div>
+    </div>
+</body>
+</html>

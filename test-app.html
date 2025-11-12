@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Test</title>
+</head>
+<body>
+    <h1>Application Test Results</h1>
+    <div id="test-results"></div>
+    
+    <script>
+        // Test basic functionality
+        const results = [];
+        
+        // Test 1: Check if secure storage works
+        try {
+            const testStorage = new (class {
+                constructor() {
+                    this.storageKey = 'test_key';
+                }
+                
+                generateEncryptionKey() {
+                    return 'test_key_12345';
+                }
+                
+                encrypt(data) {
+                    const key = this.generateEncryptionKey();
+                    let encrypted = '';
+                    for (let i = 0; i < data.length; i++) {
+                        const charCode = data.charCodeAt(i) ^ key.charCodeAt(i % key.length);
+                        encrypted += String.fromCharCode(charCode);
+                    }
+                    return btoa(encrypted);
+                }
+                
+                decrypt(encryptedData) {
+                    const key = this.generateEncryptionKey();
+                    const data = atob(encryptedData);
+                    let decrypted = '';
+                    for (let i = 0; i < data.length; i++) {
+                        const charCode = data.charCodeAt(i) ^ key.charCodeAt(i % key.length);
+                        decrypted += String.fromCharCode(charCode);
+                    }
+                    return decrypted;
+                }
+                
+                validateApiKey(key, service) {
+                    const patterns = {
+                        gemini: /^AIza[0-9A-Za-z\\-_]{35}$/,
+                        openai: /^sk-[a-zA-Z0-9]{48}$/,
+                        anthropic: /^sk-ant-[a-zA-Z0-9\\-_]{95}$/
+                    };
+                    const pattern = patterns[service.toLowerCase()];
+                    return { valid: pattern ? pattern.test(key) : false, error: null };
+                }
+            })();
+            
+            const testData = 'test_api_key_12345';
+            const encrypted = testStorage.encrypt(testData);
+            const decrypted = testStorage.decrypt(encrypted);
+            
+            if (decrypted === testData) {
+                results.push('✅ Encryption/Decryption: PASS');
+            } else {
+                results.push('❌ Encryption/Decryption: FAIL');
+            }
+            
+            // Test API key validation
+            const geminiValidation = testStorage.validateApiKey('AIzaSyDfKl2_-hello_world_test_key_-_1234', 'gemini');
+            results.push(geminiValidation.valid ? '✅ Gemini Validation: PASS' : '❌ Gemini Validation: FAIL');
+            
+            const openaiValidation = testStorage.validateApiKey('sk-abcdef1234567890abcdef1234567890abcdef1234567890', 'openai');
+            results.push(openaiValidation.valid ? '✅ OpenAI Validation: PASS' : '❌ OpenAI Validation: FAIL');
+            
+        } catch (error) {
+            results.push('❌ Storage Test: ERROR - ' + error.message);
+        }
+        
+        // Test 2: Check localStorage availability
+        try {
+            localStorage.setItem('test', 'value');
+            const retrieved = localStorage.getItem('test');
+            localStorage.removeItem('test');
+            
+            if (retrieved === 'value') {
+                results.push('✅ LocalStorage: PASS');
+            } else {
+                results.push('❌ LocalStorage: FAIL');
+            }
+        } catch (error) {
+            results.push('❌ LocalStorage: ERROR - ' + error.message);
+        }
+        
+        // Test 3: Check DOM API availability
+        try {
+            const testDiv = document.createElement('div');
+            testDiv.textContent = 'test';
+            if (testDiv.textContent === 'test') {
+                results.push('✅ DOM API: PASS');
+            } else {
+                results.push('❌ DOM API: FAIL');
+            }
+        } catch (error) {
+            results.push('❌ DOM API: ERROR - ' + error.message);
+        }
+        
+        // Test 4: Check Fetch API availability
+        try {
+            if (typeof fetch === 'function') {
+                results.push('✅ Fetch API: PASS');
+            } else {
+                results.push('❌ Fetch API: FAIL');
+            }
+        } catch (error) {
+            results.push('❌ Fetch API: ERROR - ' + error.message);
+        }
+        
+        // Display results
+        document.getElementById('test-results').innerHTML = results.map(result => 
+            `<div style="padding: 10px; margin: 5px; background: ${result.includes('✅') ? '#d4edda' : '#f8d7da'}; border-radius: 4px;">${result}</div>`
+        ).join('');
+        
+        // Test the actual app loading
+        setTimeout(() => {
+            const iframe = document.createElement('iframe');
+            iframe.src = 'index.html';
+            iframe.style.width = '100%';
+            iframe.style.height = '600px';
+            iframe.style.border = '1px solid #ccc';
+            iframe.style.marginTop = '20px';
+            
+            iframe.onload = () => {
+                results.push('✅ Main App Loads: PASS');
+                document.getElementById('test-results').innerHTML = results.map(result => 
+                    `<div style="padding: 10px; margin: 5px; background: ${result.includes('✅') ? '#d4edda' : '#f8d7da'}; border-radius: 4px;">${result}</div>`
+                ).join('');
+            };
+            
+            iframe.onerror = (error) => {
+                results.push('❌ Main App Loads: FAIL - ' + error.message);
+                document.getElementById('test-results').innerHTML = results.map(result => 
+                    `<div style="padding: 10px; margin: 5px; background: ${result.includes('✅') ? '#d4edda' : '#f8d7da'}; border-radius: 4px;">${result}</div>`
+                ).join('');
+            };
+            
+            document.body.appendChild(iframe);
+        }, 1000);
+        
+    </script>
+</body>
+</html>

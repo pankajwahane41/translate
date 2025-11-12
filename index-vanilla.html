@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematic Translation Suite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <!-- Letterbox Layout -->
+    <div class="letterbox-container">
+        <div class="letterbox-top"></div>
+        <div class="letterbox-content">
+            
+            <!-- Navigation -->
+            <nav class="nav-bar">
+                <div class="nav-container">
+                    <div class="nav-brand">CINEMATIC SUITE</div>
+                    <div class="nav-menu">
+                        <a href="#experience" class="nav-link">Experience</a>
+                        <a href="#translation" class="nav-link">Translation</a>
+                        <a href="#security" class="nav-link">Security</a>
+                        <button class="nav-api-btn" onclick="showApiKeyModal()">API Keys</button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+            <section id="experience" class="hero-section">
+                <div class="hero-glow"></div>
+                <div class="hero-particles"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">CINEMATIC<br>TRANSLATION<br>SUITE</h1>
+                    <p class="hero-subtitle">Where AI meets cinematic excellence</p>
+                    <div class="hero-cta">
+                        <button class="cinematic-btn primary" onclick="scrollToSection('translation')">
+                            <span class="btn-text">BEGIN EXPERIENCE</span>
+                            <span class="btn-shimmer"></span>
+                        </button>
+                        <button class="cinematic-btn secondary" onclick="showApiKeyModal()">
+                            <span class="btn-text">SECURE SETUP</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="scroll-indicator">
+                    <div class="scroll-text">DISCOVER</div>
+                    <div class="scroll-arrow"></div>
+                </div>
+            </section>
+
+            <!-- Story Section -->
+            <section class="story-section">
+                <div class="section-container">
+                    <h2 class="section-title">The Experience</h2>
+                    <div class="story-grid">
+                        <div class="story-card" data-aos="fade-up">
+                            <div class="card-glow"></div>
+                            <h3 class="card-title">Cinematic Interface</h3>
+                            <p class="card-description">Immersive film-inspired design with dramatic lighting, parallax effects, and smooth animations that transport you into a cinematic world.</p>
+                        </div>
+                        <div class="story-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="card-glow"></div>
+                            <h3 class="card-title">Secure Translation</h3>
+                            <p class="card-description">Advanced AI translation powered by Gemini, with your API keys encrypted and stored locally. Complete privacy with enterprise-grade security.</p>
+                        </div>
+                        <div class="story-card" data-aos="fade-up" data-aos-delay="400">
+                            <div class="card-glow"></div>
+                            <h3 class="card-title">Seamless Workflow</h3>
+                            <p class="card-description">Upload PDFs, translate content, and download results with a fluid, intuitive interface designed for maximum productivity.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Translation Section -->
+            <section id="translation" class="translation-section">
+                <div class="section-container">
+                    <h2 class="section-title">Translation Studio</h2>
+                    <div class="translation-workspace">
+                        <div class="upload-zone" id="uploadZone">
+                            <div class="upload-content">
+                                <div class="upload-icon">📄</div>
+                                <h3 class="upload-title">Drop PDF Here</h3>
+                                <p class="upload-text">or click to select file</p>
+                                <input type="file" id="pdfInput" accept=".pdf" style="display: none;">
+                            </div>
+                        </div>
+                        <div class="translation-controls">
+                            <div class="control-group">
+                                <label class="control-label">Source Language</label>
+                                <select class="control-select" id="sourceLang">
+                                    <option value="auto">Auto Detect</option>
+                                    <option value="en">English</option>
+                                    <option value="zh">Chinese</option>
+                                    <option value="es">Spanish</option>
+                                    <option value="fr">French</option>
+                                    <option value="de">German</option>
+                                    <option value="ja">Japanese</option>
+                                    <option value="ko">Korean</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label class="control-label">Target Language</label>
+                                <select class="control-select" id="targetLang">
+                                    <option value="en">English</option>
+                                    <option value="zh">Chinese</option>
+                                    <option value="es">Spanish</option>
+                                    <option value="fr">French</option>
+                                    <option value="de">German</option>
+                                    <option value="ja">Japanese</option>
+                                    <option value="ko">Korean</option>
+                                </select>
+                            </div>
+                            <button class="cinematic-btn primary full-width" onclick="startTranslation()" id="translateBtn" disabled>
+                                <span class="btn-text">TRANSLATE PDF</span>
+                                <span class="btn-shimmer"></span>
+                            </button>
+                        </div>
+                        <div class="progress-container" id="progressContainer" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="progress-text" id="progressText">Processing...</div>
+                        </div>
+                        <div class="results-container" id="resultsContainer" style="display: none;">
+                            <h3 class="results-title">Translation Complete</h3>
+                            <div class="results-actions">
+                                <button class="cinematic-btn secondary" onclick="downloadResult()">Download PDF</button>
+                                <button class="cinematic-btn secondary" onclick="previewResult()">Preview</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Security Section -->
+            <section id="security" class="security-section">
+                <div class="section-container">
+                    <h2 class="section-title">Security & Privacy</h2>
+                    <div class="security-grid">
+                        <div class="security-card">
+                            <div class="security-icon">🔒</div>
+                            <h3 class="security-title">Local Encryption</h3>
+                            <p class="security-description">Your API keys are encrypted using XOR cipher and stored locally in your browser. No data is ever transmitted to our servers.</p>
+                        </div>
+                        <div class="security-card">
+                            <div class="security-icon">🛡️</div>
+                            <h3 class="security-title">Privacy First</h3>
+                            <p class="security-description">Complete privacy with client-side processing. Your documents and API keys remain on your device at all times.</p>
+                        </div>
+                        <div class="security-card">
+                            <div class="security-icon">⚡</div>
+                            <h3 class="security-title">Instant Setup</h3>
+                            <p class="security-description">Secure your API keys in seconds with our intuitive key management system. No complex configuration required.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+        <div class="letterbox-bottom"></div>
+    </div>
+
+    <!-- API Key Modal -->
+    <div class="modal-overlay" id="apiKeyModal" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Secure API Key Management</h2>
+                <button class="modal-close" onclick="hideApiKeyModal()">×</button>
+            </div>
+            <div class="modal-content">
+                <div class="api-tabs">
+                    <button class="api-tab active" onclick="switchApiTab('gemini')">Gemini</button>
+                    <button class="api-tab" onclick="switchApiTab('openai')">OpenAI</button>
+                    <button class="api-tab" onclick="switchApiTab('anthropic')">Anthropic</button>
+                </div>
+                <div class="api-content">
+                    <div class="form-group">
+                        <label class="form-label">API Key</label>
+                        <input type="password" class="form-input" id="apiKeyInput" placeholder="Enter your API key">
+                        <button class="form-toggle" onclick="toggleApiKeyVisibility()">👁️</button>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Service Name</label>
+                        <input type="text" class="form-input" id="serviceNameInput" placeholder="e.g., My Gemini Key">
+                    </div>
+                    <div class="form-actions">
+                        <button class="cinematic-btn primary" onclick="saveApiKey()">Secure Key</button>
+                        <button class="cinematic-btn secondary" onclick="testApiKey()">Test Connection</button>
+                    </div>
+                </div>
+                <div class="api-status" id="apiStatus">
+                    <div class="status-indicator" id="statusIndicator"></div>
+                    <span class="status-text">No keys stored</span>
+                </div>
+                <div class="stored-keys" id="storedKeys" style="display: none;">
+                    <h4>Stored Keys</h4>
+                    <div class="keys-list" id="keysList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Processing...</div>
+        </div>
+    </div>
+
+    <script src="src/secure-storage.js"></script>
+    <script src="src/api-manager.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>
